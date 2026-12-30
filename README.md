@@ -1,6 +1,6 @@
 # DGCPP
 
-独立 C++20 工程。M0 先验证二维均匀笛卡尔背景网格、静态半平面切割和 MPI 分区。默认 Kokkos Serial，跨进程使用 MPI。Windows 通过 shonflow-solver 的 vcpkg overlay 将 msmpi 端口替换为 Intel MPI。
+独立 C++20 工程。M0 先验证二维均匀笛卡尔背景网格、静态半平面切割和 MPI 分区。Kokkos 默认启用 CUDA 和 OpenMP 后端，跨进程使用 MPI。Windows 通过工程内 `ports/msmpi` overlay 将 msmpi 端口替换为 Intel MPI。
 
 ## Windows 构建和测试
 
@@ -16,7 +16,7 @@ ctest --test-dir build-intel -C Release --output-on-failure
 & "$env:I_MPI_ROOT/bin/mpiexec.exe" -n 2 .\build-intel\Release\cut_demo.exe
 ```
 
-可用 DGCPP_OVERLAYS 指向另一份兼容的 shonflow-solver/vcpkg/overlay-ports。默认只引用其中的 msmpi 和 ginkgo 子目录。工程内 ports/kokkos 锁定 4.7.01。可选 vcpkg manifest features 为 openmp、ginkgo、ginkgo-mpi，示例为 `-DVCPKG_MANIFEST_FEATURES=ginkgo-mpi`。这些可选配置尚未验证。当前端口没有启用 CUDA，CPU 验证不代表 GPU 验证。
+本地 overlay 端口统一放在 `ports/` 下（`kokkos` 锁定 4.7.01，`msmpi` 为 Intel MPI 包装，`ginkgo` 含 MSVC 补丁），由 `vcpkg-configuration.json` 自动加载，不依赖外部 overlay 路径。Kokkos 默认启用 `cuda` 和 `openmp` 后端，CMake 默认启用 CUDA 语言编译并用 `nvcc` 编译示例与测试，无需指定 `VCPKG_MANIFEST_FEATURES`。其余可选 vcpkg manifest features 为 `ginkgo`、`ginkgo-mpi`，示例为 `-DVCPKG_MANIFEST_FEATURES=ginkgo-mpi`。
 
 ## 数据约定
 

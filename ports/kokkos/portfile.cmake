@@ -5,6 +5,9 @@ vcpkg_download_distfile(archive
     SHA512 a37bc0f2f428d26cc18872c3241c1f5929fcf982d3ee3e29e1acc0c0bab7531463769adff56bdcea4995350d7b6999b97c0fe77757a970699401f46ed2c48141)
 vcpkg_extract_source_archive(src ARCHIVE "${archive}")
 vcpkg_check_features(OUT_FEATURE_OPTIONS opts FEATURES openmp Kokkos_ENABLE_OPENMP)
+if("openmp" IN_LIST FEATURES AND VCPKG_TARGET_IS_WINDOWS)
+    list(APPEND opts "-DOpenMP_CXX_FLAGS=-openmp:llvm" "-DOpenMP_CXX_LIB_NAMES:STRING=" "-DOpenMP_CXX_SPEC_DATE=201511")
+endif()
 if("cuda" IN_LIST FEATURES)
     vcpkg_find_cuda(OUT_CUDA_TOOLKIT_ROOT cuda_root)
     list(APPEND opts -DKokkos_ENABLE_CUDA=ON -DKokkos_ENABLE_CUDA_LAMBDA=ON

@@ -4,20 +4,15 @@
   "builtin-baseline": "059d760472984042e1b4db0d40efd935a1adcbc9",
   "dependencies": [
     "mpi",
-    "kokkos"
+    {
+      "name": "kokkos",
+      "features": [
+        "cuda",
+        "openmp"
+      ]
+    }
   ],
   "features": {
-    "openmp": {
-      "description": "Kokkos OpenMP",
-      "dependencies": [
-        {
-          "name": "kokkos",
-          "features": [
-            "openmp"
-          ]
-        }
-      ]
-    },
     "ginkgo": {
       "dependencies": [
         "ginkgo"
@@ -34,17 +29,6 @@
           ]
         }
       ]
-    },
-    "cuda": {
-      "dependencies": [
-        {
-          "name": "kokkos",
-          "features": [
-            "cuda"
-          ]
-        }
-      ],
-      "description": "Kokkos CUDA"
     }
   }
 }
